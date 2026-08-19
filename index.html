@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffd21c">
+<link rel="manifest" href="manifest.json">
+<title>TripChat — Talk. Plan. Travel.</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef1f5;font-family:Arial,sans-serif;color:#102d63}.app{max-width:430px;min-height:100vh;margin:auto;background:#fff;padding-bottom:78px}.top{padding:20px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:23px;font-weight:900}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:3px}.red{background:#e53935}.saf{background:#f39a19}.navy{background:#102d63}.hero{margin:0 16px;padding:22px;border-radius:25px;background:#ffd21c}.hero h1{margin:0 0 7px;font-size:29px}.hero p{color:#344a6c}.btn{border:0;border-radius:14px;background:#102d63;color:#fff;padding:12px 16px;font-weight:800}.title{padding:18px 16px 6px;font-size:19px;font-weight:900}.cards{display:flex;gap:12px;overflow:auto;padding:12px 16px}.card{min-width:165px;border-radius:18px;background:#f4f6f9;overflow:hidden}.pic{height:105px;display:grid;place-items:center;font-size:35px;background:linear-gradient(135deg,#9cc7db,#eef4e8)}.card b,.card small{display:block;padding:9px 11px 0}.card small{padding-top:4px;padding-bottom:11px;color:#6d7685}.item{margin:10px 16px;padding:14px;border:1px solid #e9edf2;border-radius:18px}.item b{display:block;margin-bottom:5px}.pill{font-size:11px;background:#fff0d9;color:#965600;padding:5px 8px;border-radius:9px;font-weight:800}.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid #e8e8e8;display:flex;justify-content:space-around;padding:9px 0 11px}.bottom button{border:0;background:none;color:#8a92a0;font-weight:800}.bottom .active{color:#102d63}.screen{display:none}.screen.active{display:block}.chat{padding:16px}.bubble{max-width:78%;padding:11px 13px;border-radius:16px;background:#f0f2f5;margin:9px 0}.me{margin-left:auto;background:#102d63;color:white}.input{display:flex;gap:7px;margin-top:15px}.input input{flex:1;border:1px solid #ddd;border-radius:14px;padding:12px}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><div class="brand"><span class="dot red"></span><span class="dot saf"></span><span class="dot navy"></span> TripChat</div><div>🔔</div></div>
+
+<section id="home" class="screen active">
+<div class="hero"><h1>Talk. Plan. Travel.</h1><p>Find your next trip, meet travel buddies and travel together.</p><button class="btn" onclick="go('explore')">Explore Trips →</button></div>
+<div class="title">🔥 Popular Trips</div>
+<div class="cards">
+<div class="card"><div class="pic">🏔️</div><b>Kedarnath</b><small>4D/3N · ₹7,999</small></div>
+<div class="card"><div class="pic">🏞️</div><b>Manali</b><small>5D/4N · ₹9,499</small></div>
+<div class="card"><div class="pic">🌊</div><b>Goa</b><small>4D/3N · ₹8,499</small></div>
+</div>
+<div class="title">💬 TripChat Groups</div>
+<div class="item"><b>Kedarnath — Aug 28</b>Rahul: Who is joining from Dehradun?</div>
+<div class="item"><b>Manali — Sept 5</b>Priya: Let's finalize the pickup point.</div>
+</section>
+
+<section id="explore" class="screen">
+<div class="title">🧭 Explore Trips</div>
+<div class="item"><b>🏔️ Kedarnath Dham</b><span class="pill">4D / 3N</span> <span class="pill">12 seats</span><p>Dehradun → Kedarnath → Dehradun</p><strong>₹7,999 / person</strong><button class="btn" style="float:right;padding:8px" onclick="go('chat')">Chat</button></div>
+<div class="item"><b>🏞️ Manali Adventure</b><span class="pill">5D / 4N</span><p>Dehradun → Manali → Solang</p><strong>₹9,499 / person</strong></div>
+<div class="item"><b>🌊 Goa Escape</b><span class="pill">4D / 3N</span><p>Delhi → Goa → Delhi</p><strong>₹8,499 / person</strong></div>
+</section>
+
+<section id="chat" class="screen">
+<div class="title">💬 TripChat — Kedarnath</div><div class="chat">
+<div class="bubble"><b>Rahul</b><br>Who is joining from Dehradun?</div><div class="bubble me">I'm joining! 🙌</div><div class="bubble"><b>Priya</b><br>Pickup point can be ISBT?</div><div class="bubble"><b>Admin</b><br>📢 Departure: 9 PM, Dehradun.</div>
+<div class="input"><input id="msg" placeholder="Message the group…"><button class="btn" onclick="send()">Send</button></div></div>
+</section>
+
+<section id="profile" class="screen">
+<div class="title">👤 Profile</div><div class="item" style="text-align:center"><div style="font-size:45px">🔴🟠🔵</div><h2>Let's Go Buddy</h2><p>Travel together. Create memories.</p></div>
+<div class="title">My Trips</div><div class="item"><b>🏔️ Kedarnath Dham</b>Aug 28 · 4D / 3N</div>
+</section>
+
+<div class="bottom">
+<button class="active" onclick="go('home',this)">⌂<br>Home</button>
+<button onclick="go('explore',this)">🧭<br>Explore</button>
+<button onclick="go('chat',this)">💬<br>TripChat</button>
+<button onclick="go('profile',this)">👤<br>Profile</button>
+</div></div>
+<script>
+function go(id,el){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');}
+function send(){let i=document.getElementById('msg'),v=i.value.trim();if(!v)return;let d=document.createElement('div');d.className='bubble me';d.textContent=v;document.querySelector('.chat').insertBefore(d,document.querySelector('.input'));i.value='';}
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
